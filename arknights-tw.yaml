@@ -1,0 +1,48 @@
+# 明日方舟台服专用 Clash Meta 配置
+#
+# 作用：只有台服相关域名走代理，其他流量直连。
+# 使用时把 proxy-providers.airport.url 换成你自己的机场订阅链接。
+# 注意：本仓库是公开的，订阅链接会公开可见。
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  fallback:
+    - 8.8.8.8
+    - 1.1.1.1
+
+proxy-providers:
+  airport:
+    type: http
+    url: "https://把这里换成你的机场订阅链接"
+    interval: 3600
+    path: ./providers/airport.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    use:
+      - airport
+
+rules:
+  - DOMAIN-SUFFIX,hg-cdn.com,PROXY
+  - DOMAIN-SUFFIX,gryphline.com,PROXY
+  - DOMAIN-SUFFIX,gryphline.net,PROXY
+  - DOMAIN-SUFFIX,txwy.tw,PROXY
+  - DOMAIN-SUFFIX,skport.com,PROXY
+  - MATCH,DIRECT
