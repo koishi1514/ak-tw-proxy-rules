@@ -18,7 +18,7 @@ dns:
     - 1.1.1.1
 
 hosts:
-  'ak-tw.hg-cdn.com': 43.168.117.36
+  'ak-tw.hg-cdn.com': 43.174.127.245
 
 rules:
   - DOMAIN-SUFFIX,hg-cdn.com,DIRECT
