@@ -23,6 +23,7 @@ import urllib.request
 HOST = "ak-tw.hg-cdn.com"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "arknights-tw.yaml")
+OUT_ALT = os.path.join(ROOT, "ak-tw.yaml")
 
 VERSION_URL = "https://ak-conf-tw.gryphline.com/config/prod/official/Windows/version"
 SAMPLE = 1048576          # 1 MiB
@@ -212,14 +213,18 @@ def main():
     log("selected: {0} ({1} KB/s)".format(best["ip"], best["kbps"]))
 
     content = render(best["ip"])
-    if os.path.exists(OUT):
-        old = open(OUT, "r", encoding="utf-8").read()
-        if old == content:
-            log("no change")
-            return 0
-    with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(content)
-    log("written: {0}".format(OUT))
+    changed = False
+    for out in (OUT, OUT_ALT):
+        if os.path.exists(out):
+            old = open(out, "r", encoding="utf-8").read()
+            if old == content:
+                continue
+        with open(out, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(content)
+        log("written: {0}".format(out))
+        changed = True
+    if not changed:
+        log("no change")
     return 0
 
 
