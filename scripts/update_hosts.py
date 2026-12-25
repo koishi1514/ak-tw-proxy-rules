@@ -138,6 +138,7 @@ def render(ip):
         "mixed-port: 7890",
         "allow-lan: false",
         "mode: rule",
+        "proxies: []",
         "log-level: info",
         "ipv6: false",
         "",
