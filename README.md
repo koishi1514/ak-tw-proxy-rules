@@ -8,13 +8,13 @@ Clash 订阅 GitHub raw 后，台服资源域名直连这个优选 IP。**不需
 ## 订阅地址（Clash Meta）
 
 ```
-https://raw.githubusercontent.com/koishi1514/ak-tw-proxy-rules/main/arknights-tw.yaml
+https://raw.githubusercontent.com/koishi1514/ak-tw-proxy-rules/main/ak-tw.yaml
 ```
 
 ## 文件
 
 ```
-├─ arknights-tw.yaml        自动生成（hosts 段由脚本更新）
+├─ ak-tw.yaml        自动生成（hosts 段由脚本更新）
 ├─ scripts/update_hosts.py  探测节点 + 生成配置
 ├─ update.cmd               一键运行脚本并 push
 └─ README.md
@@ -24,7 +24,7 @@ https://raw.githubusercontent.com/koishi1514/ak-tw-proxy-rules/main/arknights-tw
 
 ```bash
 python scripts/update_hosts.py
-git add arknights-tw.yaml
+git add ak-tw.yaml
 git commit -m "update ak-tw cdn host"
 git push
 ```
@@ -38,7 +38,7 @@ git push
 1. 请求 `ak-conf-tw.gryphline.com` 的 version 接口拿当前 `resVersion`
 2. 候选 IP = DoH（doh.pub / alidns / dns.google）+ 系统解析 + 已知 EdgeOne 候选
 3. 并发测速：下载 `hot_update_list.json` 前 1MB，超时 3s，阈值 200 KB/s
-4. 最快的 IP 写入 `arknights-tw.yaml` 的 `hosts`
+4. 最快的 IP 写入 `ak-tw.yaml` 的 `hosts`
 
 ## 配置内容
 

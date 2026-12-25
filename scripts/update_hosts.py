@@ -7,7 +7,7 @@ update_hosts.py — 探测 ak-tw.hg-cdn.com 可用节点，生成 Clash Meta 配
   1. version 接口取当前 resVersion
   2. 候选 IP = DoH 解析 + 已知 EdgeOne 候选
   3. 并发测速（下载 hot_update_list.json 前 1MB）
-  4. 取最快的写入 arknights-tw.yaml 的 hosts 映射
+  4. 取最快的写入 ak-tw.yaml 的 hosts 映射
   5. 规则：台服域名 DIRECT，MATCH,DIRECT
 """
 
@@ -22,8 +22,7 @@ import urllib.request
 
 HOST = "ak-tw.hg-cdn.com"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "arknights-tw.yaml")
-OUT_ALT = os.path.join(ROOT, "ak-tw.yaml")
+OUT = os.path.join(ROOT, "ak-tw.yaml")
 
 VERSION_URL = "https://ak-conf-tw.gryphline.com/config/prod/official/Windows/version"
 SAMPLE = 1048576          # 1 MiB
@@ -213,18 +212,14 @@ def main():
     log("selected: {0} ({1} KB/s)".format(best["ip"], best["kbps"]))
 
     content = render(best["ip"])
-    changed = False
-    for out in (OUT, OUT_ALT):
-        if os.path.exists(out):
-            old = open(out, "r", encoding="utf-8").read()
-            if old == content:
-                continue
-        with open(out, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(content)
-        log("written: {0}".format(out))
-        changed = True
-    if not changed:
-        log("no change")
+    if os.path.exists(OUT):
+        old = open(OUT, "r", encoding="utf-8").read()
+        if old == content:
+            log("no change")
+            return 0
+    with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(content)
+    log("written: {0}".format(OUT))
     return 0
 
 
